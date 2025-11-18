@@ -27,7 +27,7 @@ def main():
         difficulty = input("Dificuldade inválida. Digite 1, 2, 3 ou easy, medium, hard: ").lower()
     difficulty = diff_map[difficulty]
 
-    url = f"https://opentdb.com/api.php?amount=5&difficulty={difficulty}&type=multiple"
+    url = f"https://opentdb.com/api.php?amount=10&difficulty={difficulty}&type=multiple"
     try:
         response = requests.get(url)
         response.raise_for_status()
@@ -59,7 +59,7 @@ def main():
         for ans in q['incorrect_answers']:
             try:
                 incorrect_answers.append(fetch_tradutor(ans))
-                
+
             except Exception:
                 incorrect_answers.append(ans)
         options = incorrect_answers + [correct_answer]
